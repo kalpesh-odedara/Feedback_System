@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 213 40% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 40% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 40% 16%;
+
+    --primary: 213 52% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 213 40% 16%;
+
+    --muted: 210 15% 93%;
+    --muted-foreground: 213 15% 46%;
+
+    --accent: 40 60% 55%;
+    --accent-foreground: 213 40% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 88%;
+    --input: 214 20% 88%;
+    --ring: 213 52% 24%;
+
+    --radius: 0.5rem;
+
+    --gold: 40 60% 55%;
+    --gold-light: 40 55% 92%;
+    --navy: 213 52% 24%;
+    --navy-light: 213 45% 35%;
+    --navy-dark: 213 55% 15%;
+
+    --sidebar-background: 213 52% 24%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 40 60% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 45% 30%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 213 45% 30%;
+    --sidebar-ring: 40 60% 55%;
+  }
+
+  .dark {
+    --background: 213 55% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 213 50% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 213 50% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 40 60% 55%;
+    --primary-foreground: 213 55% 8%;
+
+    --secondary: 213 45% 18%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 213 40% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 40 60% 55%;
+    --accent-foreground: 213 55% 8%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 213 40% 22%;
+    --input: 213 40% 22%;
+    --ring: 40 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .gold-underline {
+    @apply relative inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[3px] rounded-full;
+    background: hsl(var(--gold));
+  }
+
+  .card-academic {
+    @apply bg-card rounded-lg border shadow-sm p-6;
+    border-top: 3px solid hsl(var(--gold));
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-light)) 50%, hsl(var(--navy)) 100%);
+  }
+}
